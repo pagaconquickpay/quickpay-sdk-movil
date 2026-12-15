@@ -1,0 +1,14 @@
+# Builds y cachés: nunca en git
+build/
+.dart_tool/
+.gradle/
+.kotlin/
+.build/
+.swiftpm/
+Pods/
+node_modules/
+local.properties
+*.iml
+.idea/
+.DS_Store
+.flutter-plugins-dependencies

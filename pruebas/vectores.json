@@ -1,0 +1,24 @@
+{
+  "descripcion": "Casos del intérprete de la URL de vuelta. Los cuatro SDK (Flutter, Android, iOS, React Native) corren estos mismos casos en sus pruebas: si cambias uno, cambian todos.",
+  "casos": [
+    {"nombre": "pagado completo", "esquema": "miapp", "url": "miapp://quickpay?estado=pagado&referencia=000123456789&link_id=lnk_abc123", "estado": "pagado", "referencia": "000123456789", "linkId": "lnk_abc123"},
+    {"nombre": "rechazado", "esquema": "miapp", "url": "miapp://quickpay?estado=rechazado&link_id=lnk_abc123", "estado": "rechazado", "referencia": null, "linkId": "lnk_abc123"},
+    {"nombre": "vencido", "esquema": "miapp", "url": "miapp://quickpay?estado=vencido", "estado": "vencido", "referencia": null, "linkId": null},
+    {"nombre": "cancelado por la página", "esquema": "miapp", "url": "miapp://quickpay?estado=cancelado", "estado": "cancelado", "referencia": null, "linkId": null},
+    {"nombre": "hoja cerrada sin volver", "esquema": "miapp", "url": null, "estado": "cancelado", "referencia": null, "linkId": null},
+    {"nombre": "estado fuera de la lista", "esquema": "miapp", "url": "miapp://quickpay?estado=aprobado&referencia=999", "estado": "desconocido", "referencia": "999", "linkId": null},
+    {"nombre": "estado en mayúsculas no se acepta", "esquema": "miapp", "url": "miapp://quickpay?estado=PAGADO", "estado": "desconocido", "referencia": null, "linkId": null},
+    {"nombre": "sin estado", "esquema": "miapp", "url": "miapp://quickpay?referencia=123", "estado": "desconocido", "referencia": "123", "linkId": null},
+    {"nombre": "estado vacío", "esquema": "miapp", "url": "miapp://quickpay?estado=", "estado": "desconocido", "referencia": null, "linkId": null},
+    {"nombre": "otro esquema", "esquema": "miapp", "url": "otraapp://quickpay?estado=pagado&referencia=1", "estado": "desconocido", "referencia": null, "linkId": null},
+    {"nombre": "otro host", "esquema": "miapp", "url": "miapp://pedido?estado=pagado&referencia=1", "estado": "desconocido", "referencia": null, "linkId": null},
+    {"nombre": "esquema en mayúsculas se acepta", "esquema": "miapp", "url": "MIAPP://quickpay?estado=pagado", "estado": "pagado", "referencia": null, "linkId": null},
+    {"nombre": "estado repetido: manda el primero", "esquema": "miapp", "url": "miapp://quickpay?estado=rechazado&estado=pagado", "estado": "rechazado", "referencia": null, "linkId": null},
+    {"nombre": "valores codificados", "esquema": "miapp", "url": "miapp://quickpay?estado=pagado&referencia=ABC%20123&link_id=lnk%5F9", "estado": "pagado", "referencia": "ABC 123", "linkId": "lnk_9"},
+    {"nombre": "referencia con espacios alrededor", "esquema": "miapp", "url": "miapp://quickpay?estado=pagado&referencia=%20%2042%20", "estado": "pagado", "referencia": "42", "linkId": null},
+    {"nombre": "referencia demasiado larga se descarta", "esquema": "miapp", "url": "miapp://quickpay?estado=pagado&referencia=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "estado": "pagado", "referencia": null, "linkId": null},
+    {"nombre": "caracter de control se descarta", "esquema": "miapp", "url": "miapp://quickpay?estado=pagado&referencia=12%0A34", "estado": "pagado", "referencia": null, "linkId": null},
+    {"nombre": "esquema con punto y guion", "esquema": "com.tienda-app", "url": "com.tienda-app://quickpay?estado=vencido&link_id=lnk_1", "estado": "vencido", "referencia": null, "linkId": "lnk_1"},
+    {"nombre": "basura", "esquema": "miapp", "url": "esto no es una url", "estado": "desconocido", "referencia": null, "linkId": null}
+  ]
+}

@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Invisible: abre la Custom Tab en la tarea de la app y espera la vuelta. -->
+        <activity
+            android:name="com.pagaconquickpay.checkout.QuickPayCheckoutActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density|locale|layoutDirection|fontScale|navigation|touchscreen|colorMode|mcc|mnc" />
+        <!-- Recibe <esquema>://quickpay. La app define quickpayEsquema en su build.gradle. -->
+        <activity
+            android:name="com.pagaconquickpay.checkout.QuickPayRedirectActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${quickpayEsquema}" android:host="quickpay" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

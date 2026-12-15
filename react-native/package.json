@@ -1,0 +1,18 @@
+{
+  "name": "@quickpay/checkout-react-native",
+  "version": "0.1.0",
+  "description": "QuickPay Checkout: cobra dentro de tu app con la hoja segura del sistema (Custom Tabs / ASWebAuthenticationSession). Nunca WebView.",
+  "license": "MIT",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "react-native": "src/index.ts",
+  "files": ["src", "android", "ios", "quickpay-checkout-react-native.podspec", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "node --test test/resultado.test.ts"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.73"
+  },
+  "homepage": "https://docs.pagaconquickpay.com"
+}
