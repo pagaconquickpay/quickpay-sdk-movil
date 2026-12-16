@@ -15,7 +15,7 @@ dependencies:
     git:
       url: https://github.com/pagaconquickpay/quickpay-sdk-movil.git
       path: flutter/quickpay_checkout
-      ref: flutter-v0.1.0
+      ref: flutter-v0.2.0
 ```
 
 Todavía no está en pub.dev: se instala desde GitHub con `flutter pub get`.
@@ -78,8 +78,10 @@ abrir, `pagar` lanza `QuickPayCheckoutException` (`codigo`: `argumento_invalido`
 
 ## Notas
 
-- iOS muestra el aviso del sistema «“TuApp” quiere usar “…” para iniciar sesión» antes de abrir la
-  hoja (`prefersEphemeralWebBrowserSession = false`, para compartir cookies con Safari).
+- **Aviso de iOS:** antes de abrir la hoja, iOS muestra «“TuApp” quiere utilizar “…” para iniciar
+  sesión». Lo pone el sistema; nadie tiene que iniciar sesión. Para quitarlo: `pagar(url: …, esquema: …, sesionPrivada: true)`.
+  A cambio, la página no recuerda el teléfono, el documento ni el nombre de quien paga, y hay que
+  escribirlos en cada pago. El cobro y el resultado no cambian. En Android no hace nada.
 - No uses este plugin junto con la biblioteca Android nativa `com.pagaconquickpay:checkout` o el
   módulo de React Native en la misma app: comparten clases y Gradle lo rechaza.
 - Con un navegador sin Custom Tabs (raro; Chrome, Samsung Internet, Edge y Firefox las tienen), la página se abre en la tarea del navegador: si la persona vuelve a la app sin terminar, el SDK informa «cancelado». Consulta tu servidor igual.

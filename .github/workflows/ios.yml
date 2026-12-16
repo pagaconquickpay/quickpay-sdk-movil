@@ -1,0 +1,25 @@
+name: iOS
+on:
+  push:
+    branches: [publico, "feat/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compila:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas del paquete de iOS
+        run: cd ios && swift test
+      - name: Compilar la biblioteca para iPhone
+        run: set -o pipefail; cd ios && xcodebuild build -scheme QuickPayCheckout -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO | tail -5
+      - name: Flutter
+        run: |
+          git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Pruebas y compilación del plugin para iOS
+        run: |
+          cd flutter/quickpay_checkout && flutter pub get && flutter test
+          cd example && flutter build ios --debug --no-codesign

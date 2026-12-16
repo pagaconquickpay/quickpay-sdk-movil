@@ -56,7 +56,17 @@ void main() {
       expect(llamadas.single.arguments, {
         'url': 'https://pay.pagaconquickpay.com/l/lnk_1',
         'esquema': 'miapp',
+        'sesionPrivada': false,
       });
+    });
+
+    test('sesionPrivada llega al lado nativo', () async {
+      await QuickPayCheckout.pagar(
+        url: 'https://pay.pagaconquickpay.com/l/x',
+        esquema: 'miapp',
+        sesionPrivada: true,
+      );
+      expect((llamadas.single.arguments as Map)['sesionPrivada'], isTrue);
     });
 
     test('null del lado nativo = cancelado', () async {

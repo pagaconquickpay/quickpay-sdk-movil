@@ -14,8 +14,8 @@ class QuickPayCheckoutRN: NSObject, ASWebAuthenticationPresentationContextProvid
   @objc static func requiresMainQueueSetup() -> Bool { true }
   @objc var methodQueue: DispatchQueue { .main }
 
-  @objc(pagar:esquema:resolver:rechazar:)
-  func pagar(_ texto: String, esquema: String,
+  @objc(pagar:esquema:sesionPrivada:resolver:rechazar:)
+  func pagar(_ texto: String, esquema: String, sesionPrivada: Bool,
              resolver: @escaping RCTPromiseResolveBlock, rechazar: @escaping RCTPromiseRejectBlock) {
     guard let url = URL(string: texto), url.scheme == "https", let h = url.host, !h.isEmpty else {
       rechazar("argumento_invalido", "La url de pago debe ser https.", nil); return
@@ -35,7 +35,9 @@ class QuickPayCheckoutRN: NSObject, ASWebAuthenticationPresentationContextProvid
       s = ASWebAuthenticationSession(url: url, callbackURLScheme: esquema, completionHandler: alTerminar)
     }
     s.presentationContextProvider = self
-    s.prefersEphemeralWebBrowserSession = false
+    // false: comparte el navegador con Safari y la página recuerda los datos de quien paga; iOS muestra
+    // antes el aviso «… quiere utilizar … para iniciar sesión». true: sin aviso y sin recordar (KAN-359).
+    s.prefersEphemeralWebBrowserSession = sesionPrivada
     sesion = s
     self.resolver = resolver
     self.rechazar = rechazar

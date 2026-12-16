@@ -22,7 +22,7 @@ public final class QuickPayCheckout: NSObject, ASWebAuthenticationPresentationCo
     private var continuacion: CheckedContinuation<URL?, Error>?
 
     /// Abre la hoja y espera. La sesión sigue viva si la persona sale a la app del banco y vuelve.
-    public static func pagar(url: URL, esquema: String) async throws -> ResultadoPago {
+    public static func pagar(url: URL, esquema: String, sesionPrivada: Bool = false) async throws -> ResultadoPago {
         guard let u = Validacion.urlValida(url.absoluteString) else {
             throw QuickPayCheckoutError.argumentoInvalido("La url de pago debe ser https.")
         }
@@ -33,16 +33,16 @@ public final class QuickPayCheckout: NSObject, ASWebAuthenticationPresentationCo
         let flujo = QuickPayCheckout()
         actual = flujo
         defer { actual = nil }
-        let vuelta = try await flujo.abrir(u, esquema: esquema)
+        let vuelta = try await flujo.abrir(u, esquema: esquema, sesionPrivada: sesionPrivada)
         return ResultadoPago.desdeUrl(vuelta?.absoluteString, esquema: esquema)
     }
 
     /// Variante con texto: valida la url antes de abrir.
-    public static func pagar(url: String, esquema: String) async throws -> ResultadoPago {
+    public static func pagar(url: String, esquema: String, sesionPrivada: Bool = false) async throws -> ResultadoPago {
         guard let u = Validacion.urlValida(url) else {
             throw QuickPayCheckoutError.argumentoInvalido("La url de pago debe ser https.")
         }
-        return try await pagar(url: u, esquema: esquema)
+        return try await pagar(url: u, esquema: esquema, sesionPrivada: sesionPrivada)
     }
 
     /// Cierra la hoja si está abierta (p. ej. tu servidor ya vio el cobro confirmado). `pagar`
@@ -61,7 +61,7 @@ public final class QuickPayCheckout: NSObject, ASWebAuthenticationPresentationCo
         c.resume(with: resultado)
     }
 
-    private func abrir(_ url: URL, esquema: String) async throws -> URL? {
+    private func abrir(_ url: URL, esquema: String, sesionPrivada: Bool) async throws -> URL? {
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<URL?, Error>) in
             continuacion = cont
             let alTerminar: (URL?, Error?) -> Void = { [weak self] vuelta, error in
@@ -82,9 +82,9 @@ public final class QuickPayCheckout: NSObject, ASWebAuthenticationPresentationCo
                 s = ASWebAuthenticationSession(url: url, callbackURLScheme: esquema, completionHandler: alTerminar)
             }
             s.presentationContextProvider = self
-            // false: comparte cookies con Safari (decisión del contrato). iOS muestra el aviso
-            // «… quiere usar … para iniciar sesión» antes de abrir.
-            s.prefersEphemeralWebBrowserSession = false
+            // false: comparte el navegador con Safari y la página recuerda los datos de quien paga; iOS muestra
+            // antes el aviso «… quiere utilizar … para iniciar sesión». true: sin aviso y sin recordar (KAN-359).
+            s.prefersEphemeralWebBrowserSession = sesionPrivada
             sesion = s
             if !s.start() {
                 reanudar(.failure(QuickPayCheckoutError.noInicio))

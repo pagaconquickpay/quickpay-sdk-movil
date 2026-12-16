@@ -8,7 +8,7 @@ export { desdeUrl, esquemaValido, LARGO_MAXIMO } from './resultado';
 export type { EstadoPago, ResultadoPago } from './resultado';
 
 interface Nativo {
-  pagar(url: string, esquema: string): Promise<string | null>;
+  pagar(url: string, esquema: string, sesionPrivada: boolean): Promise<string | null>;
   cerrar(): Promise<void>;
   tomarPendiente(): Promise<string | null>;
 }
@@ -36,13 +36,20 @@ function modulo(): Nativo {
 /**
  * Abre la página de pago `url` (la creó TU servidor con app_return_url "<esquema>://quickpay")
  * y espera a que vuelva o se cierre. El resultado es solo para la interfaz.
+ *
+ * `sesionPrivada` solo cambia iOS: con `true` no sale el aviso «… quiere utilizar … para iniciar
+ * sesión», pero la página no recuerda los datos de quien paga entre un pago y otro.
  */
-export async function pagar(url: string, esquema: string): Promise<ResultadoPago> {
+export async function pagar(
+  url: string,
+  esquema: string,
+  { sesionPrivada = false }: { sesionPrivada?: boolean } = {},
+): Promise<ResultadoPago> {
   if (!urlValida(url)) throw new QuickPayCheckoutError('argumento_invalido', 'La url de pago debe ser https.');
   if (!esquemaValido(esquema)) throw new QuickPayCheckoutError('argumento_invalido', 'Esquema inválido.');
   let vuelta: string | null;
   try {
-    vuelta = await modulo().pagar(url, esquema);
+    vuelta = await modulo().pagar(url, esquema, sesionPrivada);
   } catch (e: unknown) {
     const err = e as { code?: string; message?: string };
     throw new QuickPayCheckoutError(err.code ?? 'error_sesion', err.message);

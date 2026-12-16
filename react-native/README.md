@@ -36,6 +36,9 @@ if (r.estado === 'pagado') mostrarConfirmando(r.linkId); // confirma en TU servi
 ```
 
 - `QuickPayCheckout.cerrar()` cierra la hoja; `pagar` termina `cancelado`.
+- iOS muestra antes un aviso del sistema: «“TuApp” quiere utilizar “…” para iniciar sesión». Para
+  quitarlo: `pagar(url, 'miapp', { sesionPrivada: true })`. A cambio, la página no recuerda el
+  teléfono, el documento ni el nombre de quien paga. El cobro y el resultado no cambian.
 - Android: `resultadoPendiente('miapp')` al arrancar y `alResultadoTardio('miapp', fn)` para la
   vuelta que llegó cuando el sistema había cerrado la app.
 

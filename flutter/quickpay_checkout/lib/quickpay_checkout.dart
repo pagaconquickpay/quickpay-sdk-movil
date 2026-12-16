@@ -141,9 +141,13 @@ abstract final class QuickPayCheckout {
   ///
   /// [esquema] es el de tu app, en minúsculas (p. ej. `miapp`), el mismo que registraste
   /// (ver README). Lanza [QuickPayCheckoutException] si no se pudo abrir.
+  ///
+  /// [sesionPrivada] solo cambia iOS. Con `true`, iOS no muestra el aviso «… quiere utilizar … para
+  /// iniciar sesión», pero la página no recuerda los datos de quien paga entre un pago y otro.
   static Future<ResultadoPago> pagar({
     required String url,
     required String esquema,
+    bool sesionPrivada = false,
   }) async {
     final uri = Uri.tryParse(url);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
@@ -165,6 +169,7 @@ abstract final class QuickPayCheckout {
       vuelta = await canal.invokeMethod<String>('pagar', {
         'url': url,
         'esquema': esquema,
+        'sesionPrivada': sesionPrivada,
       });
     } on PlatformException catch (e) {
       throw QuickPayCheckoutException(e.code, e.message);

@@ -63,9 +63,9 @@ public class QuickPayCheckoutPlugin: NSObject, FlutterPlugin, ASWebAuthenticatio
       s = ASWebAuthenticationSession(url: url, callbackURLScheme: esquema, completionHandler: alTerminar)
     }
     s.presentationContextProvider = self
-    // false: comparte cookies con Safari (decisión del contrato). iOS muestra el aviso
-    // «… quiere usar … para iniciar sesión» antes de abrir.
-    s.prefersEphemeralWebBrowserSession = false
+    // false: comparte el navegador con Safari y la página recuerda los datos de quien paga; iOS muestra
+    // antes el aviso «… quiere utilizar … para iniciar sesión». true: sin aviso y sin recordar (KAN-359).
+    s.prefersEphemeralWebBrowserSession = args?["sesionPrivada"] as? Bool ?? false
     sesion = s
     pendiente = result
     if !s.start() {

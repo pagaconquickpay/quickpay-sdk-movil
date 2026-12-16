@@ -34,7 +34,10 @@ if r.estado == .pagado { mostrarConfirmando(r.linkId) } // confirma en TU servid
 - `QuickPayCheckout.cerrar()` cierra la hoja; `pagar` termina con `.cancelado`.
 - La sesión sigue abierta si la persona va a la app del banco y vuelve. Si iOS cerró la app, la
   vuelta se pierde: consulta tu servidor al volver.
-- iOS muestra el aviso «“TuApp” quiere usar “…” para iniciar sesión» antes de abrir.
+- **Aviso de iOS:** antes de abrir la hoja, iOS muestra «“TuApp” quiere utilizar “…” para iniciar
+  sesión». Lo pone el sistema; nadie tiene que iniciar sesión. Para quitarlo: `pagar(url: …, esquema: …, sesionPrivada: true)`.
+  A cambio, la página no recuerda el teléfono, el documento ni el nombre de quien paga, y hay que
+  escribirlos en cada pago. El cobro y el resultado no cambian.
 - Si tu app recibe `miapp://quickpay?…` por su cuenta: `ResultadoPago.desdeUrl(url, esquema: "miapp")`.
 
 ## Pruebas

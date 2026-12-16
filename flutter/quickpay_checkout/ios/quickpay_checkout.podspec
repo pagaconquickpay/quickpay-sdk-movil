@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'quickpay_checkout'
-  s.version          = '0.1.0'
+  s.version          = '0.2.0'
   s.summary          = 'QuickPay Checkout: cobra dentro de tu app con ASWebAuthenticationSession.'
   s.description      = 'Abre la página de pago de QuickPay en la hoja segura del sistema. Nunca WebView.'
   s.homepage         = 'https://docs.pagaconquickpay.com'

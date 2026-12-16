@@ -29,8 +29,10 @@ class QuickPayCheckoutModule(private val contexto: ReactApplicationContext) :
 
     override fun getName() = "QuickPayCheckout"
 
+    /** [sesionPrivada] solo aplica en iOS; aquí se recibe para que la firma sea la misma. */
+    @Suppress("UNUSED_PARAMETER")
     @ReactMethod
-    fun pagar(url: String, esquema: String, promesa: Promise) {
+    fun pagar(url: String, esquema: String, sesionPrivada: Boolean, promesa: Promise) {
         if (!QuickPayVuelta.urlValida(url)) {
             promesa.reject("argumento_invalido", "La url de pago debe ser https.")
             return

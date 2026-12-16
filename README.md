@@ -5,7 +5,7 @@ página de pago de QuickPay en la **hoja segura del sistema** y te avisa cómo t
 
 | Carpeta | Qué es | Estado |
 |---|---|---|
-| [`flutter/quickpay_checkout`](flutter/quickpay_checkout) | Plugin de Flutter (Android + iOS) | **Disponible** (v0.1.0), probado con cobros reales en una app en producción |
+| [`flutter/quickpay_checkout`](flutter/quickpay_checkout) | Plugin de Flutter (Android + iOS) | **Disponible** (v0.2.0). La 0.1.0 se probó con cobros reales en una app en producción |
 | [`android`](android) | Biblioteca Android `com.pagaconquickpay:checkout` (Kotlin) | En preparación: compilada, con pruebas |
 | [`ios`](ios) | Swift Package `QuickPayCheckout` | En preparación |
 | [`react-native`](react-native) | `@quickpay/checkout-react-native` | En preparación |
