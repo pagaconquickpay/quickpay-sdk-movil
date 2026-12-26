@@ -50,7 +50,7 @@ final class Recorrido: XCTestCase {
         e.tap()
     }
 
-    private func esperar(_ texto: String, _ segundos: TimeInterval = 45) {
-        XCTAssertTrue(app.staticTexts[texto].waitForExistence(timeout: segundos), "falta «\(texto)»\n\(app.debugDescription)")
+    private func esperar(_ texto: String, _ segundos: TimeInterval = 45, linea: UInt = #line) {
+        XCTAssertTrue(app.staticTexts[texto].waitForExistence(timeout: segundos), "falta «\(texto)»\n\(app.debugDescription)", line: linea)
     }
 }

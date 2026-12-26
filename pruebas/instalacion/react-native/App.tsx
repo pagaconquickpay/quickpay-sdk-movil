@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import QuickPayCheckout, { QuickPayCheckoutError } from '@quickpay/checkout-react-native';
 
 export default function App(): React.JSX.Element {
@@ -24,6 +24,8 @@ export default function App(): React.JSX.Element {
       {boton('Pagar rechazado', () => pagar('rechazado', true))}
       {boton('Pagar y cerrar sola', () => {
         pagar('pagado', true);
+        // En iOS basta un temporizador (y iOS reintenta por su cuenta una petición que se cae).
+        if (Platform.OS === 'ios') { setTimeout(() => QuickPayCheckout.cerrar(), 40000); return; }
         // En Android, React Native detiene los temporizadores mientras la hoja está abierta, y fetch
         // entrega su respuesta con uno. XMLHttpRequest sí avisa (aquí, a los 40 s y con error a propósito).
         const x = new XMLHttpRequest();
