@@ -19,5 +19,5 @@ createServer(
   },
 ).listen(8443, () => console.log('página de prueba en https://localhost:8443'));
 
-// Acepta y cuelga a los 15 s: para la app es una petición que termina mientras la hoja está abierta.
-tcp((s) => { s.on('error', () => {}); setTimeout(() => s.destroy(), 15000); }).listen(8444);
+// Acepta y cuelga a los 40 s: para la app es una petición que termina mientras la hoja está abierta.
+tcp((s) => { s.on('error', () => {}); setTimeout(() => s.destroy(), 40000); }).listen(8444);

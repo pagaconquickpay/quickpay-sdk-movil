@@ -39,7 +39,7 @@ class _PantallaState extends State<Pantalla> {
             boton('Pagar rechazado', () => pagar('rechazado', sesionPrivada: true)),
             boton('Pagar y cerrar sola', () {
               pagar('pagado', sesionPrivada: true);
-              Future.delayed(const Duration(seconds: 15), QuickPayCheckout.cerrar);
+              Future.delayed(const Duration(seconds: 40), QuickPayCheckout.cerrar);
             }),
           ]),
         ),

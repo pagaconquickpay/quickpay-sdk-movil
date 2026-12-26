@@ -6,6 +6,7 @@ aqui="$(cd "$(dirname "$0")" && pwd)"; mkdir -p "$1"; cd "$1"
 if [[ "$2" == expo ]]; then
   npx --yes create-expo-app@latest Prueba --template blank-typescript --yes
   cd Prueba
+  echo "allow-remote=root" >> .npmrc # npm 12 no instala desde una dirección sin esto
   npm install "$3"
   node -e '
     const f = "./app.json", j = JSON.parse(require("fs").readFileSync(f));
@@ -20,6 +21,7 @@ if [[ "$2" == expo ]]; then
 else
   npx --yes @react-native-community/cli@latest init Prueba --version "$2" --pm npm --install-pods false --skip-git-init
   cd Prueba
+  echo "allow-remote=root" >> .npmrc # npm 12 no instala desde una dirección sin esto
   npm install "$3"
   cp "$aqui/react-native/App.tsx" App.tsx
   npx tsc --noEmit

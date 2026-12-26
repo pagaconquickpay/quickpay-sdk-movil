@@ -47,7 +47,7 @@ case "$GITHUB_REF" in
     [[ "$v" == "$(node -p 'require("./react-native/package.json").version')" ]] || { echo "::error::la etiqueta no coincide con package.json"; exit 1; }
     empacar_rn "$tmp"; tgz="quickpay-checkout-react-native-$v.tgz"
     url="https://github.com/$repo/releases/download/$GITHUB_REF_NAME/$tgz"
-    gh release create "$GITHUB_REF_NAME" "$tmp/$tgz" --title "React Native $v (beta)" --prerelease --notes "$(notas "\`npm install $url\`")"
+    gh release create "$GITHUB_REF_NAME" "$tmp/$tgz" --title "React Native $v (beta)" --prerelease --notes "$(notas "\`npm install $url\` (con npm 12, antes: \`echo \"allow-remote=root\" >> .npmrc\`)")"
     sal rn si; sal tgz "$url" ;;
   *)
     gh release create "$GITHUB_REF_NAME" --title "iOS $GITHUB_REF_NAME (beta)" --prerelease \

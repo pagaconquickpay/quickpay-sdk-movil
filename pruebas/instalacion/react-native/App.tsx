@@ -25,7 +25,7 @@ export default function App(): React.JSX.Element {
       {boton('Pagar y cerrar sola', () => {
         pagar('pagado', true);
         // En Android, React Native detiene los temporizadores mientras la hoja está abierta, y fetch
-        // entrega su respuesta con uno. XMLHttpRequest sí avisa (aquí, a los 15 s y con error a propósito).
+        // entrega su respuesta con uno. XMLHttpRequest sí avisa (aquí, a los 40 s y con error a propósito).
         const x = new XMLHttpRequest();
         x.onloadend = () => { QuickPayCheckout.cerrar(); };
         x.open('GET', 'https://localhost:8444/');

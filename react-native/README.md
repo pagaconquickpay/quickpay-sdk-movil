@@ -12,11 +12,15 @@ Todavía sin cobros reales en una app en producción.
 ## Instalación
 
 ```bash
+echo "allow-remote=root" >> .npmrc
 npm install https://github.com/pagaconquickpay/quickpay-sdk-movil/releases/download/react-native-v0.1.0/quickpay-checkout-react-native-0.1.0.tgz
 cd ios && pod install
 ```
 
-No está en el registro de npm: se instala con esa dirección. React Native la enlaza sola.
+No está en el registro de npm: se instala con esa dirección. npm 12 no instala desde direcciones si el
+proyecto no lo permite («Refusing to fetch»); la primera línea lo permite sólo para lo que pones tú en
+`package.json`. Sube el `.npmrc` a tu repositorio para que también funcione en tu CI. Con npm 10 u 11 no
+hace falta y no estorba. React Native enlaza el SDK solo.
 
 React Native 0.76 o más nuevo; Android 7.0 (minSdk 24) e iOS 13 o lo que pida tu versión de React Native.
 Probado con React Native 0.76.9 (Android), 0.89.1 y Expo SDK 58 (Android e iOS). La nueva arquitectura

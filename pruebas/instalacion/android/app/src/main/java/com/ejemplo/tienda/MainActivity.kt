@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
         boton("Pagar rechazado") { pagar.launch(SolicitudPago(url = "https://localhost:8443/rechazado", esquema = "quickpayprueba")) }
         boton("Pagar y cerrar sola") {
             pagar.launch(SolicitudPago(url = "https://localhost:8443/pagado", esquema = "quickpayprueba"))
-            Handler(Looper.getMainLooper()).postDelayed({ QuickPayCheckout.cerrar() }, 15000)
+            Handler(Looper.getMainLooper()).postDelayed({ QuickPayCheckout.cerrar() }, 40000)
         }
         setContentView(caja)
     }

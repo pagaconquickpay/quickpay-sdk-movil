@@ -102,6 +102,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - &npm
+        if: matrix.rn != '0.76.9' # esa se queda con el npm 10 de Node 22
+        run: npm install -g npm@12
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: App nueva
@@ -161,6 +164,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - *npm
       - *simulador
       - name: App nueva
         run: $P/correr.sh "Crear app" $P/crear-rn.sh "$RUNNER_TEMP/rn" "${{ matrix.rn }}" "${{ needs.publicar.outputs.tgz }}" ios

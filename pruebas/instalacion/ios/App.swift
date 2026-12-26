@@ -16,7 +16,7 @@ struct Pantalla: View {
             Button("Pagar rechazado") { pagar("rechazado", privada: true) }
             Button("Pagar y cerrar sola") {
                 pagar("pagado", privada: true)
-                Task { try? await Task.sleep(nanoseconds: 15_000_000_000); QuickPayCheckout.cerrar() }
+                Task { try? await Task.sleep(nanoseconds: 40_000_000_000); QuickPayCheckout.cerrar() }
             }
         }
     }

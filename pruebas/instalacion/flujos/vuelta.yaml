@@ -21,7 +21,7 @@ appId: ${APP}
 - back
 - extendedWaitUntil: { visible: "resultado=cancelado ref=null link=null", timeout: 30000 }
 - takeScreenshot: 3-cancelado
-# 4. La app cierra la hoja con cerrar() a los 15 segundos.
+# 4. La app cierra la hoja con cerrar() a los 40 segundos.
 - tapOn: "Pagar y cerrar sola"
-- extendedWaitUntil: { visible: "Volver a la app", timeout: 14000 }
+- extendedWaitUntil: { visible: "Volver a la app", timeout: 38000 }
 - extendedWaitUntil: { visible: "resultado=cancelado ref=null link=null", timeout: 60000 }

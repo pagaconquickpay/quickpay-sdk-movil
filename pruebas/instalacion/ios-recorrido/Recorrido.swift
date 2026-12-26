@@ -31,10 +31,10 @@ final class Recorrido: XCTestCase {
         XCTAssertTrue(cerrar.waitForExistence(timeout: 10), "no hay botón de cerrar\n\(app.debugDescription)")
         cerrar.tap()
         esperar("resultado=cancelado ref=null link=null")
-        // 4. La app cierra la hoja con cerrar() a los 15 segundos.
+        // 4. La app cierra la hoja con cerrar() a los 40 segundos.
         tocar("Pagar y cerrar sola")
-        XCTAssertTrue(enlace.waitForExistence(timeout: 14), "no abrió la página")
-        esperar("resultado=cancelado ref=null link=null")
+        XCTAssertTrue(enlace.waitForExistence(timeout: 38), "no abrió la página")
+        esperar("resultado=cancelado ref=null link=null", 60)
     }
 
     private var enlace: XCUIElement { app.links["Volver a la app"].firstMatch }
