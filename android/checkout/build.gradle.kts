@@ -13,6 +13,8 @@ android {
     defaultConfig {
         minSdk = 24
         consumerProguardFiles("consumer-rules.pro")
+        // Sin esto AGP 9 le exige a la app el compileSdk de este build (36); androidx.browser pide 34.
+        aarMetadata { minCompileSdk = 34 }
     }
 
     compileOptions {

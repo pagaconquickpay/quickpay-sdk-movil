@@ -151,7 +151,7 @@ class QuickPayCheckoutActivity : Activity() {
         val am = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return
         try {
             am.appTasks.firstOrNull { t ->
-                val info = t.taskInfo
+                val info = t.taskInfo ?: return@firstOrNull false // puede ser null desde el SDK 37
                 val id = if (Build.VERSION.SDK_INT >= 29) info.taskId else @Suppress("DEPRECATION") info.id
                 id == taskId
             }?.moveToFront()

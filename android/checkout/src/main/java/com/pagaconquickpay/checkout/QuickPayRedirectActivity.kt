@@ -42,7 +42,7 @@ class QuickPayRedirectActivity : Activity() {
             val am = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return
             // La tarea de la app, no una que haya abierto el navegador solo para esta actividad.
             val tarea = am.appTasks.firstOrNull {
-                val base = it.taskInfo.baseActivity
+                val base = it.taskInfo?.baseActivity
                 base?.packageName == packageName && base.className != QuickPayRedirectActivity::class.java.name
             } ?: return
             tarea.startActivity(

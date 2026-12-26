@@ -2,7 +2,7 @@
 #  - Rama feat/**: deja un candidato en la rama `candidatos` (se reescribe) y lo prueba.
 #  - Etiqueta: publica esa plataforma y repite la prueba con lo publicado.
 #      android-v0.1.0 → rama `maven` · react-native-v0.1.0 → .tgz en el release · 0.1.0 → Swift Package
-# Flutter no pasa por aquí. Ninguna prueba usa llaves ni mueve dinero (página simulada en localhost).
+# Flutter no se publica aquí: solo se instala su etiqueta en una app nueva. Ninguna prueba usa llaves ni mueve dinero (página simulada en localhost).
 name: Publicar e instalar
 on:
   push:
@@ -163,3 +163,27 @@ jobs:
           echo "APP=$(ls -d "$PWD"/dd/Build/Products/Release-iphonesimulator/*.app | head -1)" >> "$GITHUB_ENV"
       - *maestro
       - run: $P/probar-ios.sh "$SIM" "$APP" "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")"
+
+  flutter:
+    if: startsWith(github.ref, 'refs/heads/')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistema: ubuntu-latest, compilar: "apk --release" }
+          - { sistema: macos-latest, compilar: "ios --release --no-codesign" }
+    name: Flutter (${{ matrix.compilar }})
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Flutter
+        run: |
+          git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: App nueva
+        run: $P/correr.sh "Crear app Flutter" $P/crear-flutter.sh "$RUNNER_TEMP/f" flutter-v0.2.0
+      - name: Compilar
+        run: cd "$RUNNER_TEMP/f/prueba" && $P/correr.sh "App Flutter" flutter build ${{ matrix.compilar }}

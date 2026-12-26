@@ -6,19 +6,33 @@ devuelve cómo terminó.
 > **El resultado es solo para la interfaz.** La confirmación del cobro es el webhook de QuickPay o
 > `GET /switch/v1/links/:id` desde tu servidor.
 
+**Beta (0.1.0).** Probado en apps nuevas, instalado desde GitHub, con una página de pago simulada en un emulador (Android 14).
+Todavía sin cobros reales en una app en producción.
+
 ## Instalación
 
-Todavía no está publicada. Compílala y publícala en tu Maven local:
-
-```bash
-./gradlew :checkout:publishToMavenLocal
-```
+En `settings.gradle.kts`:
 
 ```kotlin
-dependencies { implementation("com.pagaconquickpay:checkout:0.1.0") }   // con mavenLocal()
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://raw.githubusercontent.com/pagaconquickpay/quickpay-sdk-movil/maven")
+            content { includeGroup("com.pagaconquickpay") }
+        }
+    }
+}
 ```
 
-minSdk 24. Depende solo de `androidx.browser` y `androidx.activity`.
+En el `build.gradle.kts` de tu app:
+
+```kotlin
+dependencies { implementation("com.pagaconquickpay:checkout:0.1.0") }
+```
+
+Android 7.0 (minSdk 24) y Kotlin 2.0 o más nuevo. Depende solo de `androidx.browser` y `androidx.activity`.
 
 ## Registrar el esquema
 
@@ -28,7 +42,9 @@ En el `build.gradle.kts` de tu app, dentro de `defaultConfig` (el mismo esquema 
 manifestPlaceholders["quickpayEsquema"] = "miapp"
 ```
 
-La biblioteca trae la actividad con el `intent-filter` `miapp://quickpay` (solo ese host).
+La biblioteca trae la actividad con el `intent-filter` `miapp://quickpay` (solo ese host). Sin esta línea
+la app no compila. Si otra actividad tuya recibe **todo** `miapp://` (sin host), Android puede preguntar con
+cuál abrir: usa otro esquema para QuickPay.
 
 ## Uso
 
@@ -52,5 +68,11 @@ pagar.launch(SolicitudPago(url = urlDelEnlace, esquema = "miapp"))
 ```bash
 ./gradlew :checkout:testDebugUnitTest   # corre los casos de ../pruebas/vectores.json
 ```
+
+## Problemas
+
+Cuéntanos qué pasó en los [issues del repositorio](https://github.com/pagaconquickpay/quickpay-sdk-movil/issues)
+(versión del SDK, teléfono y sistema) o por el [WhatsApp de soporte de QuickPay](https://wa.me/584128220232).
+Nunca pegues tu llave ni datos de quien paga.
 
 Licencia MIT.

@@ -6,10 +6,20 @@ WebView) y devuelve cómo terminó.
 > **El resultado es solo para la interfaz.** La confirmación del cobro es el webhook de QuickPay o
 > `GET /switch/v1/links/:id` desde tu servidor.
 
+**Beta (0.1.0).** Probado en apps nuevas, instalado desde GitHub, con una página de pago simulada en un simulador de iPhone.
+Todavía sin cobros reales en una app en producción.
+
 ## Instalación
 
-Xcode › File › Add Package Dependencies… › carpeta local `quickpay-sdk-movil/ios` (todavía no hay
-repositorio público). iOS 13 o más nuevo; se compila con Xcode 15.3 o más nuevo.
+Xcode › File › Add Package Dependencies… › `https://github.com/pagaconquickpay/quickpay-sdk-movil` ›
+versión `0.1.0` › producto `QuickPayCheckout`. O en tu `Package.swift`:
+
+```swift
+.package(url: "https://github.com/pagaconquickpay/quickpay-sdk-movil.git", from: "0.1.0")
+// en el target: .product(name: "QuickPayCheckout", package: "quickpay-sdk-movil")
+```
+
+iOS 13 o más nuevo; Xcode 15.3 o más nuevo. No está en CocoaPods.
 
 ## Registrar el esquema
 
@@ -43,7 +53,13 @@ if r.estado == .pagado { mostrarConfirmando(r.linkId) } // confirma en TU servid
 ## Pruebas
 
 ```bash
-swift test   # en una Mac; corre los casos de ../pruebas/vectores.json
+swift test   # en una Mac, desde la raíz del repositorio; corre los casos de pruebas/vectores.json
 ```
+
+## Problemas
+
+Cuéntanos qué pasó en los [issues del repositorio](https://github.com/pagaconquickpay/quickpay-sdk-movil/issues)
+(versión del SDK, teléfono y sistema) o por el [WhatsApp de soporte de QuickPay](https://wa.me/584128220232).
+Nunca pegues tu llave ni datos de quien paga.
 
 Licencia MIT.

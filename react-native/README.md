@@ -6,25 +6,36 @@ ASWebAuthenticationSession en iOS; **nunca WebView**) y devuelve cómo terminó.
 > **El resultado es solo para la interfaz.** La confirmación del cobro es el webhook de QuickPay o
 > `GET /switch/v1/links/:id` desde tu servidor.
 
-**Estado:** el intérprete del resultado (TS) está probado; los puentes nativos (Kotlin y Swift)
-están escritos pero **todavía no se han compilado dentro de una app React Native**. Úsalo como
-punto de partida.
+**Beta (0.1.0).** Probado en apps nuevas, instalado desde GitHub, con una página de pago simulada en un emulador (Android 14) y en un simulador de iPhone.
+Todavía sin cobros reales en una app en producción.
 
 ## Instalación
 
 ```bash
-npm install ../quickpay-sdk-movil/react-native   # todavía no está en npm
+npm install https://github.com/pagaconquickpay/quickpay-sdk-movil/releases/download/react-native-v0.1.0/quickpay-checkout-react-native-0.1.0.tgz
 cd ios && pod install
 ```
 
-Android: si tu versión de React Native no enlaza el módulo sola, agrega
-`QuickPayCheckoutPackage()` a la lista de paquetes de `MainApplication`.
+No está en el registro de npm: se instala con esa dirección. React Native la enlaza sola.
+
+@SOPORTE@
 
 ## Registrar el esquema
 
-- **Android** — `android/app/build.gradle`, en `defaultConfig`:
-  `manifestPlaceholders = [quickpayEsquema: "miapp"]` (o `manifestPlaceholders["quickpayEsquema"] = "miapp"` en Kotlin DSL).
+- **Android** — `android/app/build.gradle`, en `defaultConfig`: `manifestPlaceholders["quickpayEsquema"] = "miapp"`.
+  Sin esta línea la app no compila.
 - **iOS** — `Info.plist`, `CFBundleURLTypes` con `CFBundleURLSchemes` = `miapp`.
+- **Expo** — no toques las carpetas nativas; en `app.json`:
+
+  ```json
+  "plugins": [["@quickpay/checkout-react-native", { "esquema": "miapp" }]]
+  ```
+
+  Funciona con `npx expo prebuild`, `npx expo run` y EAS Build. **No funciona en Expo Go**, porque el SDK
+  trae código nativo.
+
+Si tu app ya recibe **todo** `miapp://` (el `scheme` de Expo o los enlaces de React Navigation), Android
+puede preguntar con cuál abrir: usa un esquema aparte para QuickPay, por ejemplo `miapp-pago`.
 
 ## Uso
 
@@ -47,5 +58,11 @@ if (r.estado === 'pagado') mostrarConfirmando(r.linkId); // confirma en TU servi
 ```bash
 npm test   # Node 22.18+; casos de ../pruebas/vectores.json
 ```
+
+## Problemas
+
+Cuéntanos qué pasó en los [issues del repositorio](https://github.com/pagaconquickpay/quickpay-sdk-movil/issues)
+(versión del SDK, teléfono y sistema) o por el [WhatsApp de soporte de QuickPay](https://wa.me/584128220232).
+Nunca pegues tu llave ni datos de quien paga.
 
 Licencia MIT.
