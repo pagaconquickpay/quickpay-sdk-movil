@@ -1,6 +1,7 @@
 // Página de pago SIMULADA para probar el SDK. Sin llaves ni dinero: solo vuelve a la app con el
 // estado que diga la ruta (/pagado, /rechazado), con la misma forma de URL que la página real.
 import { createServer } from 'node:https';
+import { createServer as tcp } from 'node:net';
 import { readFileSync } from 'node:fs';
 
 const [carpeta, esquema] = process.argv.slice(2);
@@ -17,3 +18,6 @@ createServer(
 <p><a style="display:block;padding:30px;background:#1975f1;color:#fff" href="${vuelta.replace(/&/g, '&amp;')}">Volver a la app</a></p></body></html>`);
   },
 ).listen(8443, () => console.log('página de prueba en https://localhost:8443'));
+
+// Acepta y cuelga a los 15 s: para la app es una petición que termina mientras la hoja está abierta.
+tcp((s) => { s.on('error', () => {}); setTimeout(() => s.destroy(), 15000); }).listen(8444);

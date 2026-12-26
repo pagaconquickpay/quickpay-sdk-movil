@@ -5,7 +5,7 @@ página de pago de QuickPay en la **hoja segura del sistema** y te avisa cómo t
 
 | Carpeta | Qué es | Estado |
 |---|---|---|
-| [`flutter/quickpay_checkout`](flutter/quickpay_checkout) | Plugin de Flutter (Android + iOS) | **Disponible** (v0.2.0). La 0.1.0 se probó con cobros reales en una app en producción |
+| [`flutter/quickpay_checkout`](flutter/quickpay_checkout) | Plugin de Flutter (Android + iOS) | **Disponible** (v0.2.1). La 0.1.0 se probó con cobros reales en una app en producción |
 | [`android`](android) | Biblioteca Android `com.pagaconquickpay:checkout` (Kotlin) | **Disponible (beta)**, 0.1.0 |
 | [`ios`](ios) | Swift Package `QuickPayCheckout` | **Disponible (beta)**, 0.1.0 |
 | [`react-native`](react-native) | `@quickpay/checkout-react-native` (React Native y Expo) | **Disponible (beta)**, 0.1.0 |
@@ -73,7 +73,7 @@ Etiqueta el commit de `main`; GitHub Actions publica esa plataforma y la vuelve 
 
 | Plataforma | Etiqueta | Dónde queda |
 |---|---|---|
-| Flutter | `flutter-v0.2.0` | la etiqueta misma (`ref` en `pubspec.yaml`) |
+| Flutter | `flutter-v0.2.1` | la etiqueta misma (`ref` en `pubspec.yaml`) |
 | Android | `android-v0.1.0` | rama `maven` |
 | iOS | `0.1.0` (sin prefijo: lo exige Swift Package Manager) | la etiqueta misma |
 | React Native | `react-native-v0.1.0` (igual a `package.json`) | `.tgz` del release |

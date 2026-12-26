@@ -15,7 +15,7 @@ dependencies:
     git:
       url: https://github.com/pagaconquickpay/quickpay-sdk-movil.git
       path: flutter/quickpay_checkout
-      ref: flutter-v0.2.0
+      ref: flutter-v0.2.1
 ```
 
 Todavía no está en pub.dev: se instala desde GitHub con `flutter pub get`.

@@ -18,7 +18,9 @@ cd ios && pod install
 
 No está en el registro de npm: se instala con esa dirección. React Native la enlaza sola.
 
-@SOPORTE@
+React Native 0.76 o más nuevo; Android 7.0 (minSdk 24) e iOS 13 o lo que pida tu versión de React Native.
+Probado con React Native 0.76.9 (Android), 0.89.1 y Expo SDK 58 (Android e iOS). La nueva arquitectura
+funciona: es la que traen esas versiones.
 
 ## Registrar el esquema
 
@@ -46,7 +48,9 @@ const r = await QuickPayCheckout.pagar(urlDelEnlace, 'miapp');
 if (r.estado === 'pagado') mostrarConfirmando(r.linkId); // confirma en TU servidor
 ```
 
-- `QuickPayCheckout.cerrar()` cierra la hoja; `pagar` termina `cancelado`.
+- `QuickPayCheckout.cerrar()` cierra la hoja; `pagar` termina `cancelado`. En Android, React Native detiene
+  `setTimeout` y `setInterval` mientras la hoja está abierta: llama a `cerrar()` desde la respuesta de una
+  petición, un websocket o un aviso push, no desde un temporizador.
 - iOS muestra antes un aviso del sistema: «“TuApp” quiere utilizar “…” para iniciar sesión». Para
   quitarlo: `pagar(url, 'miapp', { sesionPrivada: true })`. A cambio, la página no recuerda el
   teléfono, el documento ni el nombre de quien paga. El cobro y el resultado no cambian.

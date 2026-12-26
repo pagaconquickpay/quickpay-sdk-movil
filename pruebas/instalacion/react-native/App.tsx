@@ -24,7 +24,9 @@ export default function App(): React.JSX.Element {
       {boton('Pagar rechazado', () => pagar('rechazado', true))}
       {boton('Pagar y cerrar sola', () => {
         pagar('pagado', true);
-        setTimeout(() => QuickPayCheckout.cerrar(), 15000);
+        // No con setTimeout: en Android, React Native detiene los temporizadores mientras la hoja está
+        // abierta. Una petición sí termina (aquí, a los 15 s y con error a propósito).
+        fetch('https://localhost:8444/').catch(() => {}).then(() => QuickPayCheckout.cerrar());
       })}
     </View>
   );

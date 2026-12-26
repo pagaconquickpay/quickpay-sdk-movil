@@ -8,6 +8,7 @@ adb shell "echo '_ --disable-fre --no-default-browser-check --no-first-run --ign
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell am force-stop com.android.chrome
 adb reverse tcp:8443 tcp:8443
+adb reverse tcp:8444 tcp:8444
 adb install -r "$1"
 echo "::notice title=Chrome::$(adb shell dumpsys package com.android.chrome | grep -m1 versionName | tr -d ' \r')"
 adb shell settings put global hide_error_dialogs 1

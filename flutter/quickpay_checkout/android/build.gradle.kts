@@ -1,5 +1,5 @@
 group = "com.pagaconquickpay.quickpay_checkout"
-version = "0.2.0"
+version = "0.2.1"
 
 buildscript {
     val kotlinVersion = "2.3.20"
