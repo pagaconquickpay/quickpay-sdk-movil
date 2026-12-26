@@ -1,0 +1,117 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.pagaconquickpay",
+    "module": "checkout",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.1.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "checkout-0.1.0.aar",
+          "url": "checkout-0.1.0.aar",
+          "size": 24609,
+          "sha512": "59d628fcc133f255dac651df2dd266aebe715e55c3fc06a64e70305ebe1ed9086cfbeec8ef7d34ee20f5d0d678c485e73209c9b038b1559f15cce6069b82b609",
+          "sha256": "d76c30123fe8efcd0bab4d531f406e2ab0b917e90b1a7e33ce444c77b687418c",
+          "sha1": "e14b5e1075482d98ee808493dc4976a851424220",
+          "md5": "a1c02674c868bf3fc44f35a5365fbfcb"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.browser",
+          "module": "browser",
+          "version": {
+            "requires": "1.8.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "checkout-0.1.0.aar",
+          "url": "checkout-0.1.0.aar",
+          "size": 24609,
+          "sha512": "59d628fcc133f255dac651df2dd266aebe715e55c3fc06a64e70305ebe1ed9086cfbeec8ef7d34ee20f5d0d678c485e73209c9b038b1559f15cce6069b82b609",
+          "sha256": "d76c30123fe8efcd0bab4d531f406e2ab0b917e90b1a7e33ce444c77b687418c",
+          "sha1": "e14b5e1075482d98ee808493dc4976a851424220",
+          "md5": "a1c02674c868bf3fc44f35a5365fbfcb"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "checkout-0.1.0-sources.jar",
+          "url": "checkout-0.1.0-sources.jar",
+          "size": 9514,
+          "sha512": "044bb8a341fbdb73403847ca2d7712a29888be136bb93e0414ac8fc96feea6c7d68d63779bca1f67810cef47bd2c1d229267a4bb79a20faf66df79a1eddcf0c9",
+          "sha256": "9b257d19a9aa3b1faab8d92b484167b560892bb54940e846f68b59481830804b",
+          "sha1": "3dba7ed88da8ffb38361a3c3f497b62f3e3e1631",
+          "md5": "5cdacedfe46228b04cbb13aa1ca15635"
+        }
+      ]
+    }
+  ]
+}
