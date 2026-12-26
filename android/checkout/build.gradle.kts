@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.pagaconquickpay"
-version = "0.1.0"
+version = providers.gradleProperty("quickpayVersion").getOrElse("0.1.0")
 
 android {
     namespace = "com.pagaconquickpay.checkout"
@@ -26,14 +26,20 @@ android {
 }
 
 kotlin {
+    // Apps con Kotlin 2.0 o más nuevo: sin esto, el .aar sale con metadatos de la versión de Kotlin
+    // de este build y una app con un Kotlin anterior no compila contra él.
+    coreLibrariesVersion = "2.0.21"
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+        apiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
     }
 }
 
 dependencies {
     implementation("androidx.browser:browser:1.8.0")
-    implementation("androidx.activity:activity:1.9.0")
+    // api: PagarConQuickPay extiende ActivityResultContract, así que la app la necesita para compilar.
+    api("androidx.activity:activity:1.9.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }
@@ -45,6 +51,19 @@ publishing {
             artifactId = "checkout"
             version = project.version.toString()
             afterEvaluate { from(components["release"]) }
+            pom {
+                name = "QuickPay Checkout"
+                description = "Abre la página de pago de QuickPay en Custom Tabs y devuelve cómo terminó."
+                url = "https://github.com/pagaconquickpay/quickpay-sdk-movil"
+                licenses { license { name = "MIT"; url = "https://opensource.org/license/mit" } }
+            }
+        }
+    }
+    // El CI publica aquí y sube la carpeta a la rama `maven` del repositorio (ver .github/workflows).
+    repositories {
+        maven {
+            name = "carpeta"
+            url = uri(providers.gradleProperty("quickpayMaven").getOrElse(layout.buildDirectory.dir("maven").get().asFile.path))
         }
     }
 }

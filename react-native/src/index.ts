@@ -72,7 +72,7 @@ export async function resultadoPendiente(esquema: string): Promise<ResultadoPago
 export function alResultadoTardio(esquema: string, fn: (r: ResultadoPago) => void): () => void {
   if (!nativo) return () => {};
   const emisor = new NativeEventEmitter(NativeModules.QuickPayCheckout);
-  const sub = emisor.addListener('QuickPayResultadoTardio', (url: string) => fn(desdeUrl(url, esquema)));
+  const sub = emisor.addListener('QuickPayResultadoTardio', (...datos) => fn(desdeUrl(String(datos[0]), esquema)));
   return () => sub.remove();
 }
 

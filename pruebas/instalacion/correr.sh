@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Corre un comando y, si falla, deja el final de su salida como anotación pública de la corrida.
+# Uso: correr.sh <nombre> <comando…>
+set -uo pipefail
+nombre="$1"; shift
+log="$(mktemp)"
+"$@" 2>&1 | tee "$log"
+codigo=${PIPESTATUS[0]}
+if [[ $codigo -ne 0 ]]; then
+  resumen="$(grep -aiE 'error|fail|warning: unre|e: |what went wrong|not found' "$log" | grep -avE '^\s*(at |> Task)' | tail -25; echo '--- final'; tail -40 "$log")"
+  resumen="$(printf '%s' "$resumen" | cut -c1-400 | tail -c 12000)"
+  resumen="${resumen//'%'/%25}"; resumen="${resumen//$'\r'/}"; resumen="${resumen//$'\n'/%0A}"
+  echo "::error title=$nombre::$resumen"
+fi
+exit "$codigo"

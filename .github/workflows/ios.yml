@@ -1,7 +1,7 @@
 name: iOS
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Pruebas del paquete de iOS
-        run: cd ios && swift test
+        run: swift test
       - name: Compilar la biblioteca para iPhone
-        run: set -o pipefail; cd ios && xcodebuild build -scheme QuickPayCheckout -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO | tail -5
+        run: set -o pipefail; xcodebuild build -scheme QuickPayCheckout -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO | tail -5
       - name: Flutter
         run: |
           git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"

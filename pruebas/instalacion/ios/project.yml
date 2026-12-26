@@ -1,0 +1,21 @@
+name: Tienda
+options: { bundleIdPrefix: com.ejemplo }
+packages:
+  QuickPay:
+    url: https://github.com/pagaconquickpay/quickpay-sdk-movil.git
+    @REGLA@
+targets:
+  Tienda:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [App.swift]
+    dependencies:
+      - package: QuickPay
+        product: QuickPayCheckout
+    settings: { PRODUCT_BUNDLE_IDENTIFIER: com.ejemplo.tienda, SWIFT_VERSION: "@SWIFT@" }
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        CFBundleURLTypes: [{ CFBundleURLSchemes: [quickpayprueba] }]
