@@ -1,4 +1,4 @@
-// Plugin de Expo (npx expo prebuild / EAS Build). En app.json:
+// Plugin de Expo (npx expo prebuild). En app.json:
 //   "plugins": [["@quickpay/checkout-react-native", { "esquema": "miapp" }]]
 // Registra el esquema en Android (quickpayEsquema) y en iOS (CFBundleURLTypes). No sirve en Expo Go:
 // el SDK trae código nativo.

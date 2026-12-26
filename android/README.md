@@ -6,7 +6,7 @@ devuelve cómo terminó.
 > **El resultado es solo para la interfaz.** La confirmación del cobro es el webhook de QuickPay o
 > `GET /switch/v1/links/:id` desde tu servidor.
 
-**Beta (0.1.0).** Probado en apps nuevas, instalado desde GitHub, con una página de pago simulada en un emulador (Android 14).
+**Beta (0.1.0).** Probado en apps nuevas, instalado desde GitHub, con una página de pago simulada en un emulador (Android 14 y 16).
 Todavía sin cobros reales en una app en producción.
 
 ## Instalación

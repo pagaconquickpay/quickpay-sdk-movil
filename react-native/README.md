@@ -6,7 +6,7 @@ ASWebAuthenticationSession en iOS; **nunca WebView**) y devuelve cómo terminó.
 > **El resultado es solo para la interfaz.** La confirmación del cobro es el webhook de QuickPay o
 > `GET /switch/v1/links/:id` desde tu servidor.
 
-**Beta (0.1.0).** Probado en apps nuevas, instalado desde GitHub, con una página de pago simulada en un emulador (Android 14) y en un simulador de iPhone.
+**Beta (0.1.0).** Probado en apps nuevas, instalado desde GitHub, con una página de pago simulada en un emulador (Android 14 y 16) y en un simulador de iPhone.
 Todavía sin cobros reales en una app en producción.
 
 ## Instalación
@@ -33,7 +33,7 @@ funciona: es la que traen esas versiones.
   "plugins": [["@quickpay/checkout-react-native", { "esquema": "miapp" }]]
   ```
 
-  Funciona con `npx expo prebuild`, `npx expo run` y EAS Build. **No funciona en Expo Go**, porque el SDK
+  Funciona con `npx expo prebuild`. **No funciona en Expo Go**, porque el SDK
   trae código nativo.
 
 Si tu app ya recibe **todo** `miapp://` (el `scheme` de Expo o los enlaces de React Navigation), Android
