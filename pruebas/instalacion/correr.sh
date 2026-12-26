@@ -8,7 +8,7 @@ for intento in 1 2 3; do
   "$@" 2>&1 | tee "$log"
   codigo=${PIPESTATUS[0]}
   # Solo se repite si falló una descarga (los repositorios públicos limitan a los runners).
-  [[ $codigo -ne 0 && $intento -lt 3 ]] && grep -qE 'status code (429|5[0-9][0-9])|Too Many Requests|Could not GET|ECONNRESET' "$log" || break
+  [[ $codigo -ne 0 && $intento -lt 3 ]] && grep -qE 'status code (429|5[0-9][0-9])|Too Many Requests|Could not GET|ECONNRESET|was not found in any of the following sources' "$log" || break
   sleep $((intento * 60))
 done
 if [[ $codigo -ne 0 ]]; then

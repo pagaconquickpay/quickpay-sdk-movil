@@ -49,8 +49,8 @@ if (r.estado === 'pagado') mostrarConfirmando(r.linkId); // confirma en TU servi
 ```
 
 - `QuickPayCheckout.cerrar()` cierra la hoja; `pagar` termina `cancelado`. En Android, React Native detiene
-  `setTimeout` y `setInterval` mientras la hoja está abierta: llama a `cerrar()` desde la respuesta de una
-  petición, un websocket o un aviso push, no desde un temporizador.
+  los temporizadores mientras la hoja está abierta, y `fetch` depende de ellos: si le preguntas a tu
+  servidor con la hoja abierta, usa `XMLHttpRequest` y llama a `cerrar()` en su `onloadend`.
 - iOS muestra antes un aviso del sistema: «“TuApp” quiere utilizar “…” para iniciar sesión». Para
   quitarlo: `pagar(url, 'miapp', { sesionPrivada: true })`. A cambio, la página no recuerda el
   teléfono, el documento ni el nombre de quien paga. El cobro y el resultado no cambian.
