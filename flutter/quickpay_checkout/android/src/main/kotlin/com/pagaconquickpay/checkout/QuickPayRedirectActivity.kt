@@ -22,6 +22,8 @@ class QuickPayRedirectActivity : Activity() {
             val flujo = QuickPayCheckoutActivity.actual()
             if (flujo != null) {
                 flujo.recibir(url)
+                // Desde aquí si estamos en la tarea de la app: Android deja quitar la pestaña a quien está arriba.
+                flujo.volverSobreLaHoja(if (taskId == flujo.taskId) this else flujo)
             } else {
                 // Nadie espera: el sistema cerró la app mientras la persona pagaba en el banco.
                 QuickPayVuelta.entregarTardio(url)
@@ -43,7 +45,7 @@ class QuickPayRedirectActivity : Activity() {
             // La tarea de la app, no una que haya abierto el navegador solo para esta actividad.
             val tarea = am.appTasks.firstOrNull {
                 val base = it.taskInfo?.baseActivity
-                base?.packageName == packageName && base.className != QuickPayRedirectActivity::class.java.name
+                base != null && base.packageName == packageName && base.className != QuickPayRedirectActivity::class.java.name
             } ?: return
             tarea.startActivity(
                 this,

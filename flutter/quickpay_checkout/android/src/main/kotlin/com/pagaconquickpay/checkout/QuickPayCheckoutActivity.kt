@@ -22,7 +22,7 @@ import java.lang.ref.WeakReference
  *
  * Cómo termina:
  *  - Llega `<esquema>://quickpay?...` a [QuickPayRedirectActivity] → nos avisa con [recibir],
- *    cerramos la Custom Tab con `finishActivity` y devolvemos RESULT_OK con la URL.
+ *    cerramos la Custom Tab ([volverSobreLaHoja]) y devolvemos RESULT_OK con la URL.
  *  - La persona cierra la pestaña → al volver a primer plano sin URL → RESULT_CANCELED.
  *  - La app pide cerrar ([cerrarHoja]) → cerramos la pestaña → RESULT_CANCELED.
  *
@@ -141,6 +141,25 @@ class QuickPayCheckoutActivity : Activity() {
             return
         }
         finishActivity(RC_HOJA)
+        volverSobreLaHoja(this)
+    }
+
+    /**
+     * Quita la pestaña que quedó encima. `finishActivity` no basta: según la versión, Chrome recibe
+     * nuestro intent en una actividad suya que abre la pestaña por su cuenta, y esa ya no es
+     * «nuestra» para cerrarla (26-dic-2026: la vuelta llegaba y la página seguía en pantalla).
+     * CLEAR_TOP cierra todo lo que esté encima de esta actividad en su tarea; [onResume] termina.
+     */
+    internal fun volverSobreLaHoja(desde: Activity) {
+        if (isFinishing) return
+        try {
+            desde.startActivity(
+                Intent(desde, QuickPayCheckoutActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            )
+        } catch (_: RuntimeException) {
+            // La persona cerrará la pestaña a mano; el resultado ya está guardado.
+        }
     }
 
     /**
