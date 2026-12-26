@@ -1,0 +1,13 @@
+name: Recorrido
+options: { bundleIdPrefix: com.ejemplo }
+targets:
+  Recorrido:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [Recorrido.swift]
+    settings: { SWIFT_VERSION: "5.0", GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO }
+schemes:
+  Recorrido:
+    build: { targets: { Recorrido: [test] } }
+    test: { targets: [Recorrido] }

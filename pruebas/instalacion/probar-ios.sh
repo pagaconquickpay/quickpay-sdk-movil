@@ -6,6 +6,8 @@ aqui="$(cd "$(dirname "$0")" && pwd)"; d="${RUNNER_TEMP:-/tmp}/pagina"
 xcrun simctl bootstatus "$1" -b >/dev/null
 xcrun simctl keychain "$1" add-root-cert "$d/ca.pem"
 xcrun simctl install "$1" "$2"
-"$aqui/correr.sh" "Maestro iOS" maestro --device "$1" test -e APP="$3" "$aqui/flujos/vuelta.yaml" && exit 0
-echo "::error title=Pantalla::$(maestro --device "$1" hierarchy 2>/dev/null | grep -oE '"(text|accessibilityText|title)" *: *"[^"]+"' | sort -u | tr '\n' ' ' | cut -c1-3000)"
-exit 1
+r="${RUNNER_TEMP:-/tmp}/recorrido"; cp -R "$aqui/ios-recorrido" "$r"; cd "$r"
+command -v xcodegen >/dev/null || brew install xcodegen
+xcodegen generate
+export TEST_RUNNER_APP="$3"
+"$aqui/correr.sh" "Recorrido iOS" xcodebuild test -project Recorrido.xcodeproj -scheme Recorrido -destination "id=$1" -derivedDataPath dd

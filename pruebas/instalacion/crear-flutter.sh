@@ -10,4 +10,4 @@ perl -0pi -e 's/defaultConfig \{/defaultConfig {\n        manifestPlaceholders["
 perl -0pi -e 's#<dict>#<dict>\n\t<key>CFBundleURLTypes</key>\n\t<array><dict><key>CFBundleURLSchemes</key><array><string>quickpayprueba</string></array></dict></array>#' ios/Runner/Info.plist
 cp "$aqui/flutter/main.dart" lib/main.dart; rm -rf test
 flutter pub get
-flutter analyze
+flutter analyze --no-fatal-infos

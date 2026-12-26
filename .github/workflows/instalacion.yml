@@ -10,6 +10,9 @@ on:
     tags: ["android-v*", "react-native-v*", "[0-9]+.[0-9]+.[0-9]+"]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/heads/') }}
 env:
   MAESTRO_CLI_NO_ANALYTICS: "1"
   P: ${{ github.workspace }}/pruebas/instalacion
@@ -19,6 +22,7 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: write
+      actions: write
     outputs:
       android: ${{ steps.p.outputs.android }}
       ios: ${{ steps.p.outputs.ios }}
@@ -28,6 +32,9 @@ jobs:
       tgz: ${{ steps.p.outputs.tgz }}
       regla: ${{ steps.p.outputs.regla }}
     steps:
+      - name: TEMPORAL cancelar corridas viejas de esta rama
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: gh run cancel 51889491676 || true; gh run cancel 51890366053 || true
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
@@ -136,7 +143,6 @@ jobs:
           sed -i '' 's/@REGLA@/${{ needs.publicar.outputs.regla }}/; s/@SWIFT@/${{ matrix.swift }}/' project.yml
           xcodegen generate
           $P/correr.sh "App iOS" xcodebuild build -project Tienda.xcodeproj -scheme Tienda -configuration Release -destination "id=$SIM" -derivedDataPath dd
-      - *maestro
       - run: $P/probar-ios.sh "$SIM" "$RUNNER_TEMP/app/dd/Build/Products/Release-iphonesimulator/Tienda.app" com.ejemplo.tienda
 
   react-native-ios:
@@ -161,7 +167,6 @@ jobs:
           cd "$RUNNER_TEMP/rn/Prueba/ios" && $P/correr.sh "pod install" pod install
           $P/correr.sh "App RN iOS" xcodebuild build -workspace Prueba.xcworkspace -scheme Prueba -configuration Release -destination "id=$SIM" -derivedDataPath dd
           echo "APP=$(ls -d "$PWD"/dd/Build/Products/Release-iphonesimulator/*.app | head -1)" >> "$GITHUB_ENV"
-      - *maestro
       - run: $P/probar-ios.sh "$SIM" "$APP" "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")"
 
   flutter:

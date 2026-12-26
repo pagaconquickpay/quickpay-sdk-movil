@@ -1,14 +1,10 @@
-# Maestro. El mismo recorrido en las cuatro apps (Android, iOS, React Native y Expo).
+# Maestro, en Android (nativa, React Native y Expo). En iOS el mismo recorrido está en ios-recorrido/.
 appId: ${APP}
 ---
 - launchApp
 - extendedWaitUntil: { visible: "sin resultado", timeout: 60000 }
-# 1. Pagado. En iOS sale antes el aviso del sistema «… quiere utilizar … para iniciar sesión».
+# 1. Pagado.
 - tapOn: "Pagar pagado"
-- runFlow:
-    when: { platform: iOS }
-    commands:
-      - tapOn: { text: "Continue|Continuar", retryTapIfNoChange: false }
 - extendedWaitUntil: { visible: "Volver a la app", timeout: 60000 }
 - takeScreenshot: 1-hoja
 - tapOn: "Volver a la app"
@@ -22,11 +18,7 @@ appId: ${APP}
 # 3. La persona cierra la hoja.
 - tapOn: "Pagar rechazado"
 - extendedWaitUntil: { visible: "Volver a la app", timeout: 60000 }
-- runFlow: { when: { platform: Android }, commands: [back] }
-- runFlow:
-    when: { platform: iOS }
-    commands:
-      - tapOn: { text: "Cancel|Close|Cancelar|Cerrar", retryTapIfNoChange: false }
+- back
 - extendedWaitUntil: { visible: "resultado=cancelado ref=null link=null", timeout: 30000 }
 - takeScreenshot: 3-cancelado
 # 4. La app cierra la hoja con cerrar() a los 15 segundos.
